@@ -110,7 +110,7 @@ enum LyricsDownloadHTTP {
                     task.cancel()
                     LyricsRequestGate.shared.playbackFinished(task.response as? HTTPURLResponse,
                                                               request: task.originalRequest)
-                    if onTimeout == .throwUnknownError { throw LyricsError.unknownError }
+                    if onTimeout == .throwUnknownError { throw URLError(.unknown) }
                     return
                 }
             } else {
